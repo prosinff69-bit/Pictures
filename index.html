@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+
+<title>Private Picture Collection</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080a10;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ACCESS SCREEN */
+
+.access {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 430px;
+  background: #141824;
+  border: 1px solid #30384b;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 70px #0008;
+  animation: appear .7s ease;
+}
+
+.logo {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #a995ff;
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: 29px;
+  margin-bottom: 14px;
+}
+
+.description {
+  color: #aeb5c4;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  margin-top: 25px;
+  margin-bottom: 14px;
+  border: 1px solid #454e64;
+  border-radius: 11px;
+  background: #090d16;
+  color: white;
+  font-size: 17px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #a995ff;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(120deg,#9676ff,#6652ce);
+  color: white;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#error {
+  color: #ff8e9d;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* PICTURE COLLECTION */
+
+.gallery {
+  width: 94%;
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 0 50px;
+}
+
+.gallery-header {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.gallery-header h1 {
+  font-size: 32px;
+  color: #c2adff;
+}
+
+.gallery-header p {
+  color: #929aab;
+  margin-top: 10px;
+}
+
+.picture-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.picture-card {
+  background: #171d2a;
+  border: 1px solid #30394b;
+  border-radius: 15px;
+  overflow: hidden;
+  animation: appear .6s ease both;
+}
+
+.picture-card img {
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  display: block;
+  object-fit: cover;
+  background: #252c3b;
+}
+
+.picture-card p {
+  padding: 14px;
+  font-size: 13px;
+  color: #c3c9d5;
+}
+
+.question {
+  text-align: center;
+  padding: 75px 15px 35px;
+  animation: appear 1s ease;
+}
+
+.question h2 {
+  font-size: clamp(27px,7vw,43px);
+  color: #c1aaff;
+  line-height: 1.3;
+}
+
+.question p {
+  color: #aeb5c4;
+  margin-top: 18px;
+  font-size: 16px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:520px) {
+  .picture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .picture-card img {
+    max-height: 450px;
+    object-fit: contain;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCESS SCREEN -->
+
+<section class="access" id="access">
+
+  <div class="panel">
+
+    <div class="logo">PRIVATE COLLECTION</div>
+
+    <h1>PICTURE ACCESS</h1>
+
+    <p class="description">
+      Enter the demonstration access code
+      to view the picture collection.
+    </p>
+
+    <input
+      type="password"
+      id="code"
+      placeholder="Enter access code"
+      inputmode="numeric"
+      maxlength="10"
+    >
+
+    <button onclick="verifyCode()">
+      CONTINUE →
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+
+</section>
+
+
+<!-- PICTURE COLLECTION -->
+
+<section class="gallery hidden" id="gallery">
+
+  <div class="gallery-header">
+
+    <h1>PICTURE COLLECTION</h1>
+
+    <p>Seven pictures are available.</p>
+
+  </div>
+
+  <div class="picture-grid" id="pictureGrid"></div>
+
+  <div class="question">
+
+    <h2>AREN'T YOU IN THIS PICTURE? 🫵</h2>
+
+    <p>Look carefully. 😂</p>
+
+  </div>
+
+</section>
+
+
+<script>
+
+// DEMONSTRATION ACCESS CODE
+// Change this to your own private code.
+
+const ACCESS_CODE = "8163729361";
+
+
+// YOUR SEVEN PICTURES
+
+const pictures = [
+  {
+    file: "memes/picture1.jpg",
+    caption: "PICTURE 01"
+  },
+  {
+    file: "memes/picture2.jpg",
+    caption: "PICTURE 02"
+  },
+  {
+    file: "memes/picture3.jpg",
+    caption: "PICTURE 03"
+  },
+  {
+    file: "memes/picture4.jpg",
+    caption: "PICTURE 04"
+  },
+  {
+    file: "memes/picture5.jpg",
+    caption: "PICTURE 05"
+  },
+  {
+    file: "memes/picture6.jpg",
+    caption: "PICTURE 06"
+  },
+  {
+    file: "memes/picture7.jpg",
+    caption: "PICTURE 07"
+  }
+];
+
+
+// VERIFY ACCESS CODE
+
+function verifyCode() {
+
+  const entered =
+    document.getElementById("code").value.trim();
+
+  const error =
+    document.getElementById("error");
+
+  if (entered !== ACCESS_CODE) {
+
+    error.textContent = "Incorrect demonstration code.";
+    return;
+
+  }
+
+  error.textContent = "";
+
+  showPictures();
+
+}
+
+
+// DISPLAY PICTURES
+
+function showPictures() {
+
+  const grid =
+    document.getElementById("pictureGrid");
+
+  grid.innerHTML = "";
+
+  pictures.forEach((picture,index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "picture-card";
+
+    const img = document.createElement("img");
+
+    img.src = picture.file;
+
+    img.alt = picture.caption;
+
+    img.loading = "lazy";
+
+    img.onerror = () => {
+      img.alt = "Picture file not found: " + picture.file;
+    };
+
+    const caption = document.createElement("p");
+
+    caption.textContent = picture.caption;
+
+    card.appendChild(img);
+    card.appendChild(caption);
+
+    grid.appendChild(card);
+
+  });
+
+  document.getElementById("access")
+    .classList.add("hidden");
+
+  document.getElementById("gallery")
+    .classList.remove("hidden");
+
+  window.scrollTo(0,0);
+
+}
+
+
+// ENTER KEY SUPPORT
+
+document.getElementById("code")
+  .addEventListener("keydown", function(event) {
+
+    if(event.key === "Enter") {
+      verifyCode();
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
